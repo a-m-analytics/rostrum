@@ -3,167 +3,230 @@ import { type Page } from '../App'
 
 interface Props { onNavigate: (p: Page) => void }
 
-const features: { id: Page; n: string; title: string; desc: string; tag: string }[] = [
-  { id: 'speech',    n: '01', title: 'Speech Practice',    tag: 'SCORE',    desc: 'Write your position under time pressure. Rated on 7 criteria: diplomatic language, structure, evidence, timing, and more.' },
-  { id: 'mod',       n: '02', title: 'Mod Caucus',         tag: 'SIMULATE', desc: 'Go first in the speakers list. Read generated rival stances, deliver speeches, get scored against real debate criteria.' },
-  { id: 'unmod',     n: '03', title: 'Unmod Caucus',       tag: 'ROLEPLAY', desc: 'Write your strategy, get quizzed on your approach, then roleplay lobbying potential bloc partners in a live chat.' },
-  { id: 'procedure', n: '04', title: 'Procedure Guide',    tag: 'LEARN',    desc: 'Every point and motion with flashcard practice mode and a scenario quiz. Know your procedure cold before committee.' },
+const MONO: React.CSSProperties = { fontFamily: 'Space Mono, monospace' }
+const SERIF: React.CSSProperties = { fontFamily: 'Playfair Display, Georgia, serif' }
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: (i: number) => ({
+    opacity: 1, y: 0,
+    transition: { delay: i * 0.07, duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+  }),
+}
+
+const modules: { id: Page; n: string; title: string; tag: string; desc: string }[] = [
+  { id: 'speech',    n: '01', title: 'Speech Practice',  tag: 'Score',    desc: 'Write your position under time pressure. Rated on 7 criteria: diplomatic language, structure, evidence, timing, and more.' },
+  { id: 'mod',       n: '02', title: 'Mod Caucus',       tag: 'Simulate', desc: 'Go first in the speakers list. Read generated rival stances, deliver speeches, get scored against real debate criteria.' },
+  { id: 'unmod',     n: '03', title: 'Unmod Caucus',     tag: 'Roleplay', desc: 'Write your strategy, get quizzed on your approach, then roleplay lobbying potential bloc partners in a live chat.' },
+  { id: 'procedure', n: '04', title: 'Procedure Guide',  tag: 'Learn',    desc: 'Every point and motion with flashcard practice mode and a scenario quiz. Know your procedure cold before committee.' },
 ]
 
 const TIPS = [
-  { h: 'Third person only',          b: '"The delegation of [Country] believes…" — never "I think." The most immediate signal chairs use to judge delegate training.' },
-  { h: 'Hit your time exactly',      b: 'Finishing at 95–100% of your speaking time signals preparation. Under 70% means you ran out of content.' },
-  { h: 'One stat beats five claims', b: '"67% of displaced persons lack legal ID" lands harder than three vague arguments. Specific numbers are remembered.' },
+  { h: 'Third person only',             b: '"The delegation of [Country] believes…" — never "I think." The most immediate signal chairs use to judge delegate training.' },
+  { h: 'Hit your time exactly',         b: 'Finishing at 95–100% of your speaking time signals preparation. Under 70% means you ran out of content.' },
+  { h: 'One stat beats five claims',    b: '"67% of displaced persons lack legal ID" lands harder than three vague arguments. Specific numbers are remembered.' },
   { h: 'Unmod is where awards are won', b: 'No one wins Best Delegate from speeches alone. Lead the draft. Hold your bloc. Bring in swing votes during unmod.' },
   { h: 'Prep your bloc before Day 1',   b: 'Research which 3–5 countries share your interests. Have opening lines ready before the first unmod starts.' },
   { h: 'Reference previous speakers',  b: '"Building on what the delegate of France noted…" — shows engagement. Chairs notice this and reward it.' },
 ]
 
+const RULE = () => <hr style={{ border: 'none', borderTop: '0.5px solid #C8C0B0', margin: '0' }} />
+
 export default function Home({ onNavigate }: Props) {
   return (
-    <div style={{ minHeight: '100vh' }}>
+    <div style={{ background: '#F5F0E8', minHeight: '100vh' }}>
 
-      {/* ── Hero ── */}
-      <section style={{ maxWidth: 1120, margin: '0 auto', padding: '88px 28px 96px' }}>
-        <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: 'easeOut' }}>
+      {/* ── HERO ── */}
+      <section style={{ maxWidth: 900, margin: '0 auto', padding: '80px 40px 100px' }}>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 32 }}>
-            <div style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--blue)' }} className="animate-pulse" />
-            <span className="label">Free · Model UN Practice Platform</span>
-          </div>
+          {/* Label */}
+          <p style={{ ...MONO, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#7A7268', marginBottom: 32 }}>
+            · Rostrum Model UN
+          </p>
 
-          <h1 className="display" style={{ fontSize: 'clamp(3.4rem,7vw,6.5rem)', marginBottom: 24, maxWidth: 820 }}>
-            Win awards at{' '}
-            <span className="shimmer-blue">Model UN.</span>
+          {/* Headline */}
+          <h1 style={{ ...SERIF, fontWeight: 900, fontSize: 'clamp(36px, 6vw, 64px)', lineHeight: 1.04, letterSpacing: '-0.02em', color: '#0A0A0A', marginBottom: 36, maxWidth: 700 }}>
+            Win awards at<br />
+            <em style={{ fontStyle: 'italic' }}>Model UN.</em>
           </h1>
 
-          <p style={{ fontSize: 16, color: 'var(--text2)', lineHeight: 1.75, maxWidth: 480, marginBottom: 36, fontWeight: 400 }}>
+          {/* Subtitle */}
+          <p style={{ ...MONO, fontSize: 13, lineHeight: 1.8, color: '#4A4A4A', maxWidth: 500, marginBottom: 44 }}>
             Practice speeches with real judging criteria, simulate caucuses with generated country stances, and master procedure — the way Distinguished Delegates prepare.
           </p>
 
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 56 }}>
-            <button onClick={() => onNavigate('speech')} className="btn btn-primary" style={{ padding: '13px 32px', fontSize: 14 }}>
+          {/* CTAs */}
+          <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 72 }}>
+            <button onClick={() => onNavigate('speech')} className="btn btn-primary" style={{ padding: '11px 28px' }}>
               Start Practicing →
             </button>
-            <button onClick={() => onNavigate('procedure')} className="btn btn-ghost" style={{ padding: '13px 24px', fontSize: 13 }}>
+            <button onClick={() => onNavigate('procedure')} className="btn btn-ghost" style={{ padding: '11px 22px' }}>
               Learn procedure first
             </button>
           </div>
 
-          {/* Stats row */}
-          <div style={{ display: 'flex', gap: 0, borderTop: '1px solid var(--border)', paddingTop: 28 }}>
+          {/* Stats */}
+          <RULE />
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', paddingTop: 28, gap: 0 }}>
             {[['25+', 'Countries'], ['9', 'Committees'], ['7', 'Score criteria'], ['3', 'Practice modes']].map(([n, l], i) => (
-              <div key={l} style={{
-                flex: 1, borderRight: i < 3 ? '1px solid var(--border)' : 'none',
-                paddingRight: 24, marginRight: 24,
-              }}>
-                <div className="display" style={{ fontSize: 26, color: 'var(--text)' }}>{n}</div>
-                <div className="label" style={{ marginTop: 5, fontSize: 9 }}>{l}</div>
+              <div key={l} style={{ borderRight: i < 3 ? '0.5px solid #C8C0B0' : 'none', paddingRight: 20, marginRight: 20 }}>
+                <div style={{ ...SERIF, fontWeight: 900, fontSize: 26, color: '#0A0A0A' }}>{n}</div>
+                <div style={{ ...MONO, fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#7A7268', marginTop: 5 }}>{l}</div>
               </div>
             ))}
           </div>
         </motion.div>
       </section>
 
-      {/* Divider */}
-      <div style={{ borderTop: '1px solid var(--border)', maxWidth: 1120, margin: '0 auto 0', padding: '0 28px' }} />
+      <RULE />
 
-      {/* ── Features ── */}
-      <section style={{ maxWidth: 1120, margin: '0 auto', padding: '72px 28px' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 36 }}>
-          <h2 className="display" style={{ fontSize: 'clamp(1.4rem,2.5vw,1.9rem)' }}>Four ways to get better</h2>
-          <span className="label">Practice modules</span>
-        </div>
+      {/* ── WHAT WE OFFER ── */}
+      <section style={{ maxWidth: 900, margin: '0 auto', padding: '80px 40px' }}>
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0} variants={fadeUp}>
+          <span style={{ ...MONO, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#7A7268', display: 'block', paddingBottom: 12, borderBottom: '0.5px solid #C8C0B0', marginBottom: 32 }}>
+            Practice Modules
+          </span>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(248px, 1fr))', gap: 1, border: '1px solid var(--border)', borderRadius: 10, overflow: 'hidden' }}>
-          {features.map((f, i) => (
-            <motion.button key={f.id}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.06, duration: 0.35 }}
-              onClick={() => onNavigate(f.id)}
-              style={{
-                textAlign: 'left', padding: '28px 24px',
-                background: 'var(--surface)',
-                borderRight: i < 3 ? '1px solid var(--border)' : 'none',
-                cursor: 'pointer', border: 'none',
-                transition: 'background 0.14s',
-              }}
-              onMouseEnter={e => (e.currentTarget.style.background = 'var(--surface2)')}
-              onMouseLeave={e => (e.currentTarget.style.background = 'var(--surface)')}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
-                <span className="label" style={{ color: 'var(--blue)', fontSize: 9 }}>{f.tag}</span>
-                <span className="label" style={{ color: 'var(--muted)', fontSize: 9 }}>{f.n}</span>
-              </div>
-              <h3 style={{ fontSize: 15, fontWeight: 800, color: 'var(--text)', marginBottom: 10, letterSpacing: '-0.02em' }}>{f.title}</h3>
-              <p style={{ fontSize: 12.5, color: 'var(--text2)', lineHeight: 1.7, marginBottom: 18 }}>{f.desc}</p>
-              <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--blue)', letterSpacing: '-0.01em' }}>Open →</span>
-            </motion.button>
-          ))}
-        </div>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 40 }}>
+            <h2 style={{ ...SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 'clamp(28px, 4vw, 40px)', color: '#0A0A0A', textAlign: 'center' }}>
+              Four ways to get better
+            </h2>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 0 }}>
+            {modules.map((m, i) => (
+              <motion.button key={m.id}
+                initial="hidden" whileInView="visible" viewport={{ once: true }} custom={i} variants={fadeUp}
+                onClick={() => onNavigate(m.id)}
+                style={{
+                  textAlign: 'left', padding: '28px 0',
+                  background: 'none', border: 'none', cursor: 'pointer',
+                  borderTop: '0.5px solid #C8C0B0',
+                  borderRight: i % 2 === 0 ? '0.5px solid #C8C0B0' : 'none',
+                  paddingRight: i % 2 === 0 ? 32 : 0,
+                  paddingLeft: i % 2 === 1 ? 32 : 0,
+                  transition: 'opacity 0.14s',
+                }}
+                onMouseEnter={e => (e.currentTarget.style.opacity = '0.65')}
+                onMouseLeave={e => (e.currentTarget.style.opacity = '1')}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 14 }}>
+                  <span style={{ ...MONO, fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#7A7268' }}>{m.tag}</span>
+                  <span style={{ ...MONO, fontSize: 9, color: '#C8C0B0' }}>{m.n}</span>
+                </div>
+                <h3 style={{ ...SERIF, fontWeight: 700, fontSize: 18, color: '#0A0A0A', marginBottom: 10 }}>{m.title}</h3>
+                <p style={{ ...MONO, fontSize: 11.5, color: '#4A4A4A', lineHeight: 1.72, marginBottom: 16 }}>{m.desc}</p>
+                <span style={{ ...MONO, fontSize: 10, color: '#0A0A0A', textDecoration: 'underline', textUnderlineOffset: 3 }}>Open →</span>
+              </motion.button>
+            ))}
+          </div>
+          {/* Bottom border for last two */}
+          <div style={{ borderTop: '0.5px solid #C8C0B0' }} />
+        </motion.div>
       </section>
 
-      {/* Divider */}
-      <div style={{ borderTop: '1px solid var(--border)', maxWidth: 1120, margin: '0 auto', padding: '0 28px' }} />
+      <RULE />
 
-      {/* ── Tips ── */}
-      <section style={{ maxWidth: 1120, margin: '0 auto', padding: '72px 28px' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 36 }}>
-          <h2 className="display" style={{ fontSize: 'clamp(1.4rem,2.5vw,1.9rem)' }}>What separates good from great</h2>
-          <span className="label">Strategy tips</span>
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
-          {TIPS.map((tip, i) => (
-            <motion.div key={i}
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05, duration: 0.3 }}
-              className="card"
-              style={{ padding: '18px 18px 18px 20px', borderLeft: '2px solid rgba(65,105,255,0.3)' }}
-            >
-              <div style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--text)', marginBottom: 7, letterSpacing: '-0.01em' }}>{tip.h}</div>
-              <p style={{ fontSize: 12, color: 'var(--text2)', lineHeight: 1.68 }}>{tip.b}</p>
-            </motion.div>
-          ))}
-        </div>
+      {/* ── STRATEGY ── */}
+      <section style={{ maxWidth: 900, margin: '0 auto', padding: '80px 40px' }}>
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0} variants={fadeUp}>
+          <span style={{ ...MONO, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#7A7268', display: 'block', paddingBottom: 12, borderBottom: '0.5px solid #C8C0B0', marginBottom: 32 }}>
+            Strategy
+          </span>
+
+          <h2 style={{ ...SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 'clamp(28px, 4vw, 40px)', color: '#0A0A0A', textAlign: 'center', marginBottom: 40 }}>
+            What separates good from great
+          </h2>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)' }}>
+            {TIPS.map((tip, i) => (
+              <motion.div key={i}
+                initial="hidden" whileInView="visible" viewport={{ once: true }} custom={i} variants={fadeUp}
+                style={{
+                  padding: '24px 0',
+                  borderTop: '0.5px solid #C8C0B0',
+                  borderRight: i % 2 === 0 ? '0.5px solid #C8C0B0' : 'none',
+                  paddingRight: i % 2 === 0 ? 32 : 0,
+                  paddingLeft: i % 2 === 1 ? 32 : 0,
+                }}
+              >
+                <div style={{ ...SERIF, fontWeight: 700, fontSize: 15, color: '#0A0A0A', marginBottom: 10 }}>{tip.h}</div>
+                <p style={{ ...MONO, fontSize: 11.5, color: '#4A4A4A', lineHeight: 1.75 }}>{tip.b}</p>
+              </motion.div>
+            ))}
+          </div>
+          <div style={{ borderTop: '0.5px solid #C8C0B0' }} />
+        </motion.div>
       </section>
 
-      {/* Divider */}
-      <div style={{ borderTop: '1px solid var(--border)', maxWidth: 1120, margin: '0 auto', padding: '0 28px' }} />
+      <RULE />
 
       {/* ── CTA ── */}
-      <section style={{ maxWidth: 1120, margin: '0 auto', padding: '72px 28px 88px' }}>
+      <section style={{ maxWidth: 900, margin: '0 auto', padding: '80px 40px 100px' }}>
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          style={{
-            display: 'grid', gridTemplateColumns: '1fr auto', gap: 32, alignItems: 'center',
-            padding: '44px 44px', background: 'var(--surface)', border: '1px solid var(--border)',
-            borderRadius: 10, borderTop: '1px solid rgba(65,105,255,0.3)',
-          }}
+          initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0} variants={fadeUp}
+          style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 40, alignItems: 'center' }}
         >
           <div>
-            <p className="label" style={{ color: 'var(--blue)', marginBottom: 10 }}>Ready to start</p>
-            <h2 className="display" style={{ fontSize: 'clamp(1.5rem,3vw,2.4rem)', marginBottom: 10 }}>
+            <span style={{ ...MONO, fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#7A7268', display: 'block', marginBottom: 14 }}>Ready to start</span>
+            <h2 style={{ ...SERIF, fontWeight: 900, fontSize: 'clamp(22px, 3.5vw, 36px)', color: '#0A0A0A', marginBottom: 12, lineHeight: 1.08 }}>
               The best delegates<br />are the most prepared.
             </h2>
-            <p style={{ fontSize: 13.5, color: 'var(--text2)', lineHeight: 1.7 }}>
-              Winning isn't about being the smartest in the room.<br />It's about doing the work before you enter it.
+            <p style={{ ...MONO, fontSize: 12, color: '#4A4A4A', lineHeight: 1.75 }}>
+              Winning isn't about being the smartest in the room.<br />
+              It's about doing the work before you enter it.
             </p>
           </div>
-          <button onClick={() => onNavigate('speech')} className="btn btn-primary" style={{ padding: '14px 32px', fontSize: 14, flexShrink: 0 }}>
+          <button onClick={() => onNavigate('speech')} className="btn btn-primary" style={{ padding: '13px 30px', flexShrink: 0 }}>
             Begin Practice →
           </button>
         </motion.div>
       </section>
 
-      <footer style={{ borderTop: '1px solid var(--border)', padding: '20px 0', textAlign: 'center' }}>
-        <span className="label" style={{ color: 'var(--muted)', opacity: 0.4 }}>Rostrum — Model UN Practice Platform</span>
+      {/* ── FOOTER ── */}
+      <footer style={{ background: '#0A0A0A', color: '#fff' }}>
+        <div style={{ maxWidth: 900, margin: '0 auto', padding: '56px 40px 40px', display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 40 }}>
+
+          {/* Col 1 — Logo + about */}
+          <div>
+            {/* Geometric mark (white) */}
+            <div style={{ position: 'relative', width: 28, height: 22, marginBottom: 14 }}>
+              <div style={{ position: 'absolute', top: 0, left: 0, width: 18, height: 8, border: '1px solid rgba(255,255,255,0.5)', borderRadius: 4 }} />
+              <div style={{ position: 'absolute', top: 4, left: 6, width: 3, height: 3, borderRadius: '50%', background: '#fff' }} />
+              <div style={{ position: 'absolute', bottom: 0, left: 4, width: 22, height: 8, border: '1px solid rgba(255,255,255,0.5)', borderRadius: 4 }} />
+              <div style={{ position: 'absolute', bottom: 2, left: 18, width: 3, height: 3, borderRadius: '50%', background: '#fff' }} />
+            </div>
+            <div style={{ ...MONO, fontSize: 11, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#fff', marginBottom: 10 }}>Rostrum</div>
+            <p style={{ ...MONO, fontSize: 10.5, color: 'rgba(255,255,255,0.45)', lineHeight: 1.75 }}>
+              Free Model UN practice platform for delegates who want to win.
+            </p>
+          </div>
+
+          {/* Col 2 — Navigation */}
+          <div>
+            <div style={{ ...MONO, fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)', marginBottom: 16 }}>Practice</div>
+            {[['Speech Practice', 'speech'], ['Mod Caucus', 'mod'], ['Unmod Caucus', 'unmod'], ['Procedure Guide', 'procedure']].map(([label]) => (
+              <div key={label} style={{ ...MONO, fontSize: 11, color: 'rgba(255,255,255,0.55)', marginBottom: 9 }}>{label}</div>
+            ))}
+          </div>
+
+          {/* Col 3 — Info */}
+          <div>
+            <div style={{ ...MONO, fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)', marginBottom: 16 }}>About</div>
+            <p style={{ ...MONO, fontSize: 10.5, color: 'rgba(255,255,255,0.45)', lineHeight: 1.75 }}>
+              Built for high school and college delegates preparing for NMUN, HMUN, NYMUN, and conference circuits worldwide.
+            </p>
+          </div>
+        </div>
+
+        <div style={{ maxWidth: 900, margin: '0 auto', padding: '20px 40px', borderTop: '0.5px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span style={{ ...MONO, fontSize: 9, color: 'rgba(255,255,255,0.2)', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+            © 2026 Rostrum — Model UN Practice Platform
+          </span>
+        </div>
       </footer>
+
     </div>
   )
 }

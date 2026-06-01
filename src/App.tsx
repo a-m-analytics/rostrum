@@ -19,7 +19,7 @@ export default function App() {
   const [page, setPage] = useState<Page>('home')
 
   return (
-    <div style={{ minHeight: '100vh', background: '#09090b' }}>
+    <div style={{ minHeight: '100vh', background: '#F5F0E8' }}>
       <Navigation current={page} onNavigate={setPage} />
       <AnimatePresence mode="wait">
         <motion.div key={page} variants={pageVariants} initial="initial" animate="animate" exit="exit">

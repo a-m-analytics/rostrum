@@ -1,23 +1,5 @@
-import { motion } from 'framer-motion'
+import { useState } from 'react'
 import { type Page } from '../App'
-
-const TICKER = [
-  'Calls Upon All Member States',
-  'Notes With Deep Concern',
-  'Strongly Urges The Committee',
-  'Reaffirms Its Commitment',
-  'Recognizes The Importance Of',
-  'Emphasizes The Need For',
-  'Welcoming All Efforts Toward Peace',
-  'Deeply Concerned By Recent Events',
-  'Urges Immediate Multilateral Action',
-  'Bearing In Mind The UN Charter',
-  'Pursuant To Resolution 2758',
-  'Taking Into Account The Report Of',
-  'Affirming The Sovereign Rights Of',
-  'Recalling Its Previous Resolutions',
-]
-const items = [...TICKER, ...TICKER]
 
 const links: { id: Page; label: string }[] = [
   { id: 'speech',    label: 'Speech' },
@@ -26,90 +8,85 @@ const links: { id: Page; label: string }[] = [
   { id: 'procedure', label: 'Procedure' },
 ]
 
+const mono: React.CSSProperties = {
+  fontFamily: 'Space Mono, monospace',
+  fontSize: 11,
+  letterSpacing: '0.16em',
+  textTransform: 'uppercase' as const,
+}
+
 export default function Navigation({ current, onNavigate }: { current: Page; onNavigate: (p: Page) => void }) {
+  const [menuOpen, setMenuOpen] = useState(false)
+
   return (
-    <header style={{ position: 'sticky', top: 0, zIndex: 50 }}>
-      <div style={{
-        background: 'rgba(7,8,15,0.9)',
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)',
-        borderBottom: '1px solid rgba(255,255,255,0.06)',
-      }}>
-        <div style={{ maxWidth: 1120, margin: '0 auto', padding: '0 28px', height: 54, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+    <header style={{ position: 'sticky', top: 0, zIndex: 50, background: '#F5F0E8' }}>
+
+      {/* Announcement banner */}
+      <div style={{ borderBottom: '0.5px solid #C8C0B0', padding: '8px 0', textAlign: 'center' }}>
+        <button onClick={() => onNavigate('procedure')} style={{
+          background: 'none', border: 'none', cursor: 'pointer',
+          ...mono, fontSize: 10, color: '#4A4A4A',
+        }}>
+          · · New: Flashcard practice mode now available in Procedure Guide · ·
+        </button>
+      </div>
+
+      {/* Main nav */}
+      <div style={{ borderBottom: '0.5px solid #C8C0B0' }}>
+        <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 40px', height: 52, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
 
           {/* Logo */}
-          <button onClick={() => onNavigate('home')} style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', background: 'none', border: 'none' }}>
-            <div style={{
-              width: 28, height: 28, borderRadius: 6,
-              background: 'var(--blue)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 13, fontWeight: 900, color: '#fff',
-              fontFamily: 'Inter, sans-serif',
-              letterSpacing: '-0.04em',
-            }}>R</div>
-            <span style={{ fontFamily: 'Inter, sans-serif', fontWeight: 800, fontSize: 15, color: '#eceef8', letterSpacing: '-0.03em' }}>Rostrum</span>
+          <button onClick={() => onNavigate('home')} style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 10 }}>
+            {/* Geometric mark */}
+            <div style={{ position: 'relative', width: 28, height: 22, flexShrink: 0 }}>
+              <div style={{ position: 'absolute', top: 0, left: 0, width: 18, height: 8, border: '1px solid #0A0A0A', borderRadius: 4 }} />
+              <div style={{ position: 'absolute', top: 4, left: 6, width: 3, height: 3, borderRadius: '50%', background: '#0A0A0A' }} />
+              <div style={{ position: 'absolute', bottom: 0, left: 4, width: 22, height: 8, border: '1px solid #0A0A0A', borderRadius: 4 }} />
+              <div style={{ position: 'absolute', bottom: 2, left: 18, width: 3, height: 3, borderRadius: '50%', background: '#0A0A0A' }} />
+            </div>
+            <span style={{ ...mono, fontSize: 13, fontWeight: 700, color: '#0A0A0A' }}>Rostrum</span>
           </button>
 
           {/* Desktop links */}
-          <nav style={{ display: 'flex', gap: 2 }} className="hidden md:flex">
+          <nav style={{ display: 'flex', gap: 28 }} className="hidden md:flex">
             {links.map(link => (
               <button key={link.id} onClick={() => onNavigate(link.id)} style={{
-                position: 'relative', padding: '6px 14px', borderRadius: 6,
-                fontSize: 12.5, fontWeight: 500, cursor: 'pointer',
-                background: 'none', border: 'none',
-                color: current === link.id ? '#eceef8' : '#404468',
+                background: 'none', border: 'none', cursor: 'pointer',
+                ...mono, fontSize: 10, fontWeight: 700,
+                color: current === link.id ? '#0A0A0A' : '#7A7268',
+                textDecoration: current === link.id ? 'underline' : 'none',
+                textUnderlineOffset: 3,
                 transition: 'color 0.14s',
-              }}>
-                {current === link.id && (
-                  <motion.div layoutId="nav-pill"
-                    style={{
-                      position: 'absolute', inset: 0, borderRadius: 6,
-                      background: 'rgba(65,105,255,0.12)',
-                      border: '1px solid rgba(65,105,255,0.22)',
-                    }}
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                  />
-                )}
-                <span style={{ position: 'relative', zIndex: 1 }}>{link.label}</span>
+              }}
+                onMouseEnter={e => (e.currentTarget.style.textDecoration = 'underline')}
+                onMouseLeave={e => (e.currentTarget.style.textDecoration = current === link.id ? 'underline' : 'none')}
+              >
+                {link.label}
               </button>
             ))}
           </nav>
 
-          <button onClick={() => onNavigate('speech')} className="btn btn-primary" style={{ padding: '7px 18px', fontSize: 12 }}>
-            Practice →
+          {/* Hamburger (mobile) */}
+          <button className="md:hidden" onClick={() => setMenuOpen(o => !o)} style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: 4 }}>
+            <span style={{ display: 'block', width: 20, height: 1, background: '#0A0A0A' }} />
+            <span style={{ display: 'block', width: 20, height: 1, background: '#0A0A0A' }} />
+            <span style={{ display: 'block', width: 20, height: 1, background: '#0A0A0A' }} />
           </button>
         </div>
+      </div>
 
-        {/* Mobile links */}
-        <div className="md:hidden" style={{ display: 'flex', gap: 5, padding: '0 18px 10px', overflowX: 'auto' }}>
+      {/* Mobile menu */}
+      {menuOpen && (
+        <div style={{ background: '#F5F0E8', borderBottom: '0.5px solid #C8C0B0', padding: '16px 40px', display: 'flex', flexDirection: 'column', gap: 14 }}>
           {links.map(l => (
-            <button key={l.id} onClick={() => onNavigate(l.id)} style={{
-              whiteSpace: 'nowrap', padding: '5px 12px', borderRadius: 4,
-              fontSize: 12, fontWeight: 500, cursor: 'pointer', border: '1px solid',
-              transition: 'all 0.14s',
-              background: current === l.id ? 'var(--blue-dim)' : 'transparent',
-              borderColor: current === l.id ? 'rgba(65,105,255,0.3)' : 'transparent',
-              color: current === l.id ? 'var(--blue-hi)' : 'var(--muted)',
+            <button key={l.id} onClick={() => { onNavigate(l.id); setMenuOpen(false) }} style={{
+              background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left',
+              ...mono, fontSize: 11, fontWeight: 700,
+              color: current === l.id ? '#0A0A0A' : '#7A7268',
             }}>{l.label}</button>
           ))}
         </div>
-      </div>
-
-      {/* Ticker */}
-      <div className="ticker-track" style={{
-        background: 'rgba(5,6,12,0.8)',
-        borderBottom: '1px solid rgba(255,255,255,0.04)',
-        padding: '5px 0',
-      }}>
-        <div className="ticker-inner">
-          {items.map((phrase, i) => (
-            <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, margin: '0 32px' }}>
-              <span style={{ width: 2.5, height: 2.5, borderRadius: '50%', background: '#4169ff', opacity: 0.4, display: 'inline-block', flexShrink: 0 }} />
-              <span className="label" style={{ color: '#1e2038' }}>{phrase}</span>
-            </span>
-          ))}
-        </div>
-      </div>
+      )}
     </header>
   )
 }
